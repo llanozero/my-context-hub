@@ -1,0 +1,14 @@
+# GitHub Pages 看板标题
+site_title: "My Context Hub"
+
+# 要自动巡检的来源 GitHub 仓库（Actions 每天自动拉取最新星标、最近提交与 Release）
+repos:
+  - repo: "stacklok/toolhive"
+    tag: "MCP隔离"
+    note: "容器化运行 MCP Server 的活跃开源底座"
+  - repo: "trackawesomelist/trackawesomelist"
+    tag: "情报源"
+    note: "每日追踪 500+ Awesome 列表新增项目"
+  - repo: "TensorBlock/awesome-mcp-servers"
+    tag: "MCP目录"
+    note: "带免费开放 REST API 的社区 MCP 目录"

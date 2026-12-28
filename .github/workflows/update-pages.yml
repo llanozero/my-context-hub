@@ -1,0 +1,47 @@
+name: Update GitHub Pages
+
+on:
+  schedule:
+    # 每天北京时间 08:30（UTC 00:30）自动巡检来源仓库
+    - cron: "30 0 * * *"
+  push:
+    branches: ["main"]
+    paths:
+      - "sources.yaml"
+      - "context/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install -q pyyaml
+
+      - name: Sync source repos and rebuild docs/
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/sync.py
+
+      - name: Commit updated Pages files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(pages): refresh context and sources [skip ci]"
+            git push
+          fi
