@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Context Hub</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    main { max-width:920px; margin:0 auto; padding:28px 20px 56px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:24px; }
+    h1 { margin:0; font-size:1.5rem; }
+    h2 { margin:28px 0 12px; font-size:1.15rem; color:var(--accent); }
+    h3 { margin:8px 0 6px; font-size:1.05rem; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .actions { display:flex; gap:10px; align-items:center; }
+    button { background:var(--accent); color:#0f172a; border:none; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; }
+    button:hover { opacity:0.9; }
+    .grid { display:grid; gap:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+    .meta { display:flex; gap:8px; flex-wrap:wrap; }
+    .badge { font-size:0.78rem; padding:2px 8px; border-radius:999px; background:#0f172a; border:1px solid var(--border); color:var(--muted); }
+    .badge.accent { color:var(--accent); border-color:var(--accent); }
+    .muted { color:var(--muted); font-size:0.86rem; margin:6px 0 0; }
+    pre.note { white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,SFMono-Regular,monospace; font-size:0.86rem; color:#cbd5e1; margin:8px 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>My Context Hub</h1>
+        <div class="muted">自动更新于 2026-12-28 06:06 UTC</div>
+      </div>
+      <div class="actions">
+        <button id="copyBtn" onclick="copyContext()">一键复制干净上下文</button>
+        <a href="context.md" target="_blank">查看 context.md</a>
+      </div>
+    </header>
+
+    <h2>来源仓库动态（Actions 自动巡检）</h2>
+    <section class="grid"><article class="card">
+  <div class="meta">
+    <span class="badge accent">MCP隔离</span>
+    <span class="badge">★ 2415</span>
+    <span class="badge">Go</span>
+    <span class="badge">更新 2026-12-28</span>
+    <span class="badge">v0.82.0</span>
+  </div>
+  <h3><a href="https://github.com/stacklok/toolhive" target="_blank" rel="noopener">stacklok/toolhive</a></h3>
+  <p>ToolHive is an enterprise-grade platform for running and managing Model Context Protocol (MCP) servers.</p>
+  <p class="muted">关注点：容器化运行 MCP Server 的活跃开源底座</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="badge accent">情报源</span>
+    <span class="badge">★ 721</span>
+    <span class="badge">Other</span>
+    <span class="badge">更新 2026-12-27</span>
+    
+  </div>
+  <h3><a href="https://github.com/trackawesomelist/trackawesomelist" target="_blank" rel="noopener">trackawesomelist/trackawesomelist</a></h3>
+  <p>Track 500+ Awesome List Updates, Track it - not just star it!</p>
+  <p class="muted">关注点：每日追踪 500+ Awesome 列表新增项目</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="badge accent">MCP目录</span>
+    <span class="badge">★ 1535</span>
+    <span class="badge">TypeScript</span>
+    <span class="badge">更新 2026-12-28</span>
+    <span class="badge">remote-probe-latest</span>
+  </div>
+  <h3><a href="https://github.com/TensorBlock/awesome-mcp-servers" target="_blank" rel="noopener">TensorBlock/awesome-mcp-servers</a></h3>
+  <p>Community-curated MCP server index with project profiles, install-config previews, and a public API. Maintained by TensorBlock.</p>
+  <p class="muted">关注点：带免费开放 REST API 的社区 MCP 目录</p>
+</article></section>
+
+    <h2>已沉淀上下文（context/）</h2>
+    <section class="grid"><article class="card">
+  <div class="meta"><span class="badge">00-sample-note.md</span></div>
+  <h3>调研结论示例：极简分工原则</h3>
+  <pre class="note"># 调研结论示例：极简分工原则
+
+- **算力外置**：深度调研与方案对比直接在本机指纹浏览器里用网页版高配模型完成，零 API 费用。
+- **上下文外置**：本仓库只保存整理后的干净结论与来源清单，供下一次调研直接复制作为输入。
+- **展示外置**：每次往 `context/` 放新笔记或修改 `sources.yaml` 并推送，GitHub Actions 会自动刷新 GitHub Pages。</pre>
+</article></section>
+  </main>
+  <script>
+    async function copyContext() {
+      const btn = document.getElementById('copyBtn');
+      try {
+        const text = await (await fetch('context.md')).text();
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '已复制，可直接粘贴给网页版模型';
+        setTimeout(() => btn.textContent = '一键复制干净上下文', 2500);
+      } catch (e) {
+        window.open('context.md', '_blank');
+      }
+    }
+  </script>
+</body>
+</html>
