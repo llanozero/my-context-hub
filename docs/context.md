@@ -1,15 +1,15 @@
 # My Context Hub — 干净上下文汇总
-更新时间：2027-01-01 07:25 UTC
+更新时间：2027-01-02 06:54 UTC
 
 ## 来源仓库最新状态
 
-- **stacklok/toolhive** (2429★ | Go | 更新: 2027-01-01 | Release: v0.82.0) — https://github.com/stacklok/toolhive
+- **stacklok/toolhive** (2432★ | Go | 更新: 2027-01-02 | Release: v0.82.0) — https://github.com/stacklok/toolhive
   - 关注点：容器化运行 MCP Server 的活跃开源底座
   - 简介：ToolHive is an enterprise-grade platform for running and managing Model Context Protocol (MCP) servers.
-- **trackawesomelist/trackawesomelist** (724★ | N/A | 更新: 2027-01-01) — https://github.com/trackawesomelist/trackawesomelist
+- **trackawesomelist/trackawesomelist** (724★ | N/A | 更新: 2027-01-02) — https://github.com/trackawesomelist/trackawesomelist
   - 关注点：每日追踪 500+ Awesome 列表新增项目
   - 简介：Track 500+ Awesome List Updates, Track it - not just star it!
-- **TensorBlock/awesome-mcp-servers** (1568★ | TypeScript | 更新: 2027-01-01 | Release: remote-probe-latest) — https://github.com/TensorBlock/awesome-mcp-servers
+- **TensorBlock/awesome-mcp-servers** (1573★ | TypeScript | 更新: 2027-01-02 | Release: remote-probe-latest) — https://github.com/TensorBlock/awesome-mcp-servers
   - 关注点：带免费开放 REST API 的社区 MCP 目录
   - 简介：Community-curated MCP server index with project profiles, install-config previews, and a public API. Maintained by TensorBlock.
 
